@@ -1,0 +1,26 @@
+name: Basic Flow
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+    - name: Install dependencies
+      run: |
+        pip install fastapi uvicorn
+    - name: Run app in background
+      run: |
+        python main.py &
+        sleep 5
+    - name: Test root API
+      run: |
+        curl http://localhost:8000/
+    - name: Test get_square API
+      run: |
+        curl http://localhost:8000/get_square/4
